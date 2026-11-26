@@ -66,3 +66,9 @@ if ($SignTool -and $Cert -and $Password) {
     Write-Host 'ZXP skipped (pass -SignTool, -Cert and -Password to build it).' -ForegroundColor Yellow
 }
 Remove-Item $stage -Recurse -Force
+
+# Fixed-name copies: upload these to every release so the README's one-click links
+# (.../releases/latest/download/premiere-batch-export.zip|.zxp) always point at the newest version.
+Copy-Item (Join-Path $dist "$name.zip") (Join-Path $dist 'premiere-batch-export.zip') -Force
+if (Test-Path (Join-Path $dist "$name.zxp")) { Copy-Item (Join-Path $dist "$name.zxp") (Join-Path $dist 'premiere-batch-export.zxp') -Force }
+Write-Host 'Also wrote premiere-batch-export.zip/.zxp (fixed names for the README download links).'

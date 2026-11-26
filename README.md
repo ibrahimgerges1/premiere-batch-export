@@ -2,7 +2,36 @@
 
 **Export many sequences at once, directly from Premiere Pro, without Adobe Media Encoder.**
 
+![Batch Export Direct: export every sequence, skip Media Encoder](docs/media/explainer.png)
+
 Batch Export Direct is a free, open-source panel for Adobe Premiere Pro. Tick the sequences you want, pick a format and preset, choose a folder, and press **Export**. Every sequence is rendered by Premiere itself, one after another, straight into your folder.
+
+## Download
+
+<p>
+  <a href="https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zip"><img alt="Download installer (.zip)" src="https://img.shields.io/badge/Download-Installer%20(.zip)-2d8ceb?style=for-the-badge&logo=adobepremierepro&logoColor=white"></a>
+  &nbsp;
+  <a href="https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zxp"><img alt="Download ZXP" src="https://img.shields.io/badge/Download-ZXP%20package-5a6270?style=for-the-badge"></a>
+</p>
+
+Click a button and the file downloads straight away. It's always the latest version.
+**Installer (.zip):** unzip it, double-click `Install.bat`, and restart Premiere. **ZXP:** for ZXP Installer users. [Install details ↓](#install)
+
+## Screenshots
+
+| Exporting | Finished |
+|---|---|
+| ![Panel exporting a batch: done, running and waiting sequences](docs/media/exporting.png) | ![Batch finished: every sequence exported](docs/media/finished.png) |
+
+**Every format has its own color**, so you recognise it at a glance:
+
+![Format colors: H.264 blue, HEVC purple, MP3 orange, PNG green](docs/media/formats.png)
+
+| Quick settings | A different preset per sequence |
+|---|---|
+| ![Quick settings: frame rate, bitrate, encoding](docs/media/quick-settings.png) | ![Per-sequence presets](docs/media/per-sequence-presets.png) |
+
+<sub>Screenshots show the panel's real code with demo sequence names.</sub>
 
 ---
 
@@ -60,15 +89,15 @@ If you cut a lot of short videos (reels, hooks, ads, B-roll versions), exporting
 
 ## Install
 
-Download the latest files from the [**Releases**](../../releases) page.
+One-click downloads (always the latest version): **[Installer (.zip)](https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zip)** · **[ZXP package](https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zxp)** · [all releases](../../releases)
 
 ### Option A: ZXP package
-Install `premiere-batch-export-vX.Y.Z.zxp` with a ZXP installer such as [ZXP Installer (aescripts)](https://aescripts.com/learn/zxp-installer/) or [Anastasiy's Extension Manager](https://install.anastasiy.com/). Then restart Premiere Pro.
+Install `premiere-batch-export.zxp` with a ZXP installer such as [ZXP Installer (aescripts)](https://aescripts.com/learn/zxp-installer/) or [Anastasiy's Extension Manager](https://install.anastasiy.com/). Then restart Premiere Pro.
 
 > If the panel opens blank after a ZXP install (a [known Adobe issue](https://github.com/Adobe-CEP/CEP-Resources/blob/master/ZXPSignCMD/KnownIssue2024.md)), use Option B, which also fixes it.
 
 ### Option B: zip with installer (recommended)
-1. Download `premiere-batch-export-vX.Y.Z.zip` and unzip it.
+1. Download [`premiere-batch-export.zip`](https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zip) and unzip it.
 2. Double-click **`Install.bat`**. If Windows shows *"Windows protected your PC"*, click *More info*, then *Run anyway*.
 3. Restart Premiere Pro.
 
