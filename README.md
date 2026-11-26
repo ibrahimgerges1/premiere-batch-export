@@ -9,9 +9,9 @@ Batch Export Direct is a free, open-source panel for Adobe Premiere Pro. Tick th
 ## Download
 
 <p>
-  <a href="https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zip"><img alt="Download installer (.zip)" src="https://img.shields.io/badge/Download-Installer%20(.zip)-2d8ceb?style=for-the-badge&logo=adobepremierepro&logoColor=white"></a>
+  <a href="https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zip"><img alt="Download installer (.zip)" src="docs/media/download-zip.svg" width="300"></a>
   &nbsp;
-  <a href="https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zxp"><img alt="Download ZXP" src="https://img.shields.io/badge/Download-ZXP%20package-5a6270?style=for-the-badge"></a>
+  <a href="https://github.com/ibrahimgerges1/premiere-batch-export/releases/latest/download/premiere-batch-export.zxp"><img alt="Download ZXP package" src="docs/media/download-zxp.svg" width="300"></a>
 </p>
 
 Click a button and the file downloads straight away. It's always the latest version.
