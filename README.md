@@ -2,7 +2,9 @@
 
 **Export many sequences at once, directly from Premiere Pro, without Adobe Media Encoder.**
 
-![Batch Export Direct: export every sequence, skip Media Encoder](docs/media/explainer.png)
+[![20-second explainer: tick your sequences, pick a format, press Export](docs/media/explainer.gif)](docs/media/explainer.mp4)
+
+<sub>▶ 20-second explainer. Click it for the MP4 with sound.</sub>
 
 Batch Export Direct is a free, open-source panel for Adobe Premiere Pro. Tick the sequences you want, pick a format and preset, choose a folder, and press **Export**. Every sequence is rendered by Premiere itself, one after another, straight into your folder.
 
@@ -36,6 +38,8 @@ Click a button and the file downloads straight away. It's always the latest vers
 ---
 
 ## The problem it solves
+
+![Batch Export Direct: export every sequence, skip Media Encoder](docs/media/explainer.png)
 
 If you cut a lot of short videos (reels, hooks, ads, B-roll versions), exporting is often the slowest and most frustrating part of the job:
 
