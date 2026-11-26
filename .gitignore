@@ -1,0 +1,19 @@
+# build output
+dist/
+
+# signing material - never commit
+*.p12
+*.pfx
+*password*.txt
+
+# per-user data the panel writes next to itself when run from this folder
+extension/settings/
+extension/logs/
+extension/tmp/
+extension/presets/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

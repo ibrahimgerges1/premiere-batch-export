@@ -1,0 +1,158 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Batch Export Direct</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="title">Batch Export Direct</span>
+  <span class="project" id="projectName"></span>
+  <button class="icon-btn" id="btnRefresh" title="Refresh sequences">&#x21bb;</button>
+</header>
+
+<main>
+  <!-- Sequences -->
+  <section class="card grow">
+    <div class="card-head">
+      <span>Sequences</span>
+      <span class="muted" id="selCount"></span>
+      <span class="spacer"></span>
+      <button class="link" id="btnAll">All</button>
+      <button class="link" id="btnNone">None</button>
+    </div>
+    <div class="tree" id="tree"><div class="empty">Loading…</div></div>
+  </section>
+  <div class="splitter" id="treeSplitter" title="Drag to resize the list · Double-click to fit all"><span></span></div>
+
+  <!-- 1. Format & Preset (chosen first), 2. Output -->
+  <!-- Preset -->
+  <section class="card">
+    <div class="card-head"><span>Format &amp; Preset</span><span class="spacer"></span><span class="fmtChip hidden" id="fmtChip"></span></div>
+    <label>Format
+      <select id="format"></select>
+    </label>
+    <div class="row">
+      <select id="preset" class="fill" title="Preset"></select>
+      <button id="btnRemovePreset" class="hidden" title="Remove this imported preset from the panel (the original file is not touched)">Remove</button>
+    </div>
+    <label class="check"><input type="checkbox" id="samePreset" checked> Use same preset for all</label>
+
+    <details id="quick">
+      <summary>Quick settings <span class="muted" id="quickBadge"></span></summary>
+      <div class="grid2">
+        <label id="qResWrap">Resolution
+          <select id="qRes"><option value="preset">From preset</option><option value="custom">Custom…</option></select>
+        </label>
+        <label class="wh hidden" id="qWH">W × H
+          <span class="row tight"><input type="number" id="qW" min="16" step="2" placeholder="1080"><span>×</span><input type="number" id="qH" min="16" step="2" placeholder="1920"></span>
+        </label>
+        <label id="qFpsWrap">Frame rate
+          <select id="qFps">
+            <option value="preset">From preset</option>
+            <option>23.976</option><option>24</option><option>25</option><option>29.97</option><option>30</option><option>50</option><option>59.94</option><option>60</option>
+          </select>
+        </label>
+        <label id="qBitrateWrap">Video bitrate
+          <select id="qBitrate">
+            <option value="preset">From preset</option>
+            <option value="high" class="adaptiveOpt">Adaptive High</option>
+            <option value="medium" class="adaptiveOpt">Adaptive Medium</option>
+            <option value="low" class="adaptiveOpt">Adaptive Low</option>
+            <option value="custom">Custom (Mbps)…</option>
+          </select>
+        </label>
+        <label class="hidden" id="qMbpsWrap">Target Mbps<input type="number" id="qMbps" min="1" step="0.5" placeholder="15"></label>
+        <label id="qEncWrap">Encoding
+          <select id="qEnc"><option value="preset">From preset</option><option value="hw">Hardware</option><option value="sw">Software</option></select>
+        </label>
+        <label id="qAbrWrap">Audio bitrate
+          <select id="qAbr"><option value="preset">From preset</option><option>128</option><option>192</option><option>256</option><option>320</option></select>
+        </label>
+      </div>
+      <div class="muted small" id="quickNote"></div>
+      <div class="row">
+        <button id="btnResetQuick">Reset</button>
+        <span class="spacer"></span>
+        <button id="btnSaveAs">Save as preset…</button>
+      </div>
+      <div class="row hidden" id="saveAsRow">
+        <input type="text" id="saveAsName" placeholder="Preset name">
+        <button class="primary" id="btnSaveAsOk">Save</button>
+        <button id="btnSaveAsCancel">Cancel</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- Output -->
+  <section class="card">
+    <div class="card-head"><span>Output folder</span></div>
+    <div class="row">
+      <input type="text" id="outDir" spellcheck="false" placeholder="Choose a folder…">
+      <button id="btnBrowse">Browse…</button>
+      <button id="btnNewFolder" title="Create a folder inside the current one">New folder</button>
+    </div>
+    <div class="row hidden" id="newFolderRow">
+      <input type="text" id="newFolderName" placeholder="Folder name (e.g. bathroom)">
+      <button class="primary" id="btnNewFolderOk">Create</button>
+      <button id="btnNewFolderCancel">Cancel</button>
+    </div>
+    <div class="grid2">
+      <label>Prefix<input type="text" id="prefix" spellcheck="false"></label>
+      <label>Suffix<input type="text" id="suffix" spellcheck="false" placeholder="e.g. _Final"></label>
+    </div>
+    <div class="preview muted" id="namePreview"></div>
+    <div class="grid2">
+      <label>If file exists
+        <select id="existing">
+          <option value="replace">Replace</option>
+          <option value="skip">Skip</option>
+          <option value="number">Add number (_2)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="useIO"> Use In/Out when set</label>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="progress"><div class="bar" id="bar"></div><span id="progressText">Ready</span></div>
+  <div class="row">
+    <button class="primary" id="btnExport">Export</button>
+    <button id="btnQueue" title="Send to Media Encoder and start the queue">Queue in Media Encoder</button>
+    <span class="spacer"></span>
+    <button id="btnStop" disabled>Stop</button>
+    <button id="btnRetry" class="hidden">Retry failed</button>
+    <button id="btnOpen" class="hidden">Open folder</button>
+  </div>
+  <details id="logBox"><summary>Log</summary><pre id="log"></pre></details>
+</footer>
+
+<script>
+// Early error reporting: shows any startup error in the sequence list and saves it via Premiere (works even without cep.fs).
+(function () {
+  var lines = [];
+  function persist() {
+    try {
+      var ext = decodeURIComponent(String(window.__adobe_cep__.getSystemPath('extension') || '')).replace(/^file:\/*/i, '');
+      var f = ext + '/logs/diag-early.txt';
+      var body = JSON.stringify(lines.join('\n'));
+      window.__adobe_cep__.evalScript('(function(){var f=new File(' + JSON.stringify(f) + ');f.encoding="UTF-8";f.open("w");f.write(' + body + ');f.close();return "ok";})()', function () {});
+    } catch (e) {}
+  }
+  window.__earlyDiag = function (msg, isErr) {
+    lines.push(new Date().toLocaleTimeString() + '  ' + msg); persist();
+    if (!isErr) { return; }
+    var t = document.getElementById('tree');
+    if (t) { t.innerHTML = ''; var d = document.createElement('div'); d.className = 'empty'; d.style.color = '#ef6b6b'; d.style.whiteSpace = 'pre-wrap'; d.textContent = msg; t.appendChild(d); }
+  };
+  window.onerror = function (m, src, line) { window.__earlyDiag('Script error: ' + m + ' (' + String(src).split('/').pop() + ':' + line + ')', true); };
+  window.__earlyDiag('cep=' + (typeof window.cep) + ' cep.fs=' + (window.cep && typeof window.cep.fs) + ' adobe_cep=' + (typeof window.__adobe_cep__) + ' ua=' + navigator.userAgent);
+  if (!window.cep || !window.cep.fs) { window.__earlyDiag('window.cep.fs is not available in this panel.', true); }
+})();
+</script>
+<script src="js/presets.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
